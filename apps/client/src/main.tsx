@@ -79,7 +79,7 @@ const SettingsContext = createContext<{
 function Shell() {
   const [settings, setSettings] = useState(initialSettings);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const guide = pathname === "/guide";
+  const guide = pathname.replace(/\/$/, "") === `${import.meta.env.BASE_URL}guide`;
   return (
     <div className="app-shell">
       <Sidebar />
@@ -281,7 +281,10 @@ function Guide() {
 const rootRoute = createRootRoute({ component: Shell });
 const builderRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: Builder });
 const guideRoute = createRoute({ getParentRoute: () => rootRoute, path: "/guide", component: Guide });
-const router = createRouter({ routeTree: rootRoute.addChildren([builderRoute, guideRoute]) });
+const router = createRouter({
+  routeTree: rootRoute.addChildren([builderRoute, guideRoute]),
+  basepath: import.meta.env.BASE_URL.replace(/\/$/, "") || "/",
+});
 
 declare module "@tanstack/react-router" {
   interface Register { router: typeof router }

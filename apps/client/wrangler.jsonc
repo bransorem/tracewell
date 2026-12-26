@@ -3,8 +3,13 @@
   "name": "tracewell",
   "main": "../server/src/index.ts",
   "compatibility_date": "2026-06-13",
+  "routes": [
+    { "pattern": "bransorem.com/journal/practice/*", "zone_name": "bransorem.com" },
+    { "pattern": "bransorem.com/journal/practice", "zone_name": "bransorem.com" }
+  ],
   "assets": {
+    "base_path": "/journal/practice",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api", "/api/*"]
+    "run_worker_first": ["/journal/practice/api", "/journal/practice/api/*"]
   }
 }

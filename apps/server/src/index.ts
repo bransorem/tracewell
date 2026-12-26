@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { parseGoogleFontUrl } from "./fonts";
 import { getPracticeText } from "./practice";
 
-const app = new Hono();
+const app = new Hono().basePath("/journal/practice");
 
 app.get("/api/health", (c) => c.json({ status: "ok" }));
 

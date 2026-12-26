@@ -25,9 +25,10 @@ test("wraps text and long words", () => {
 });
 
 test("API responds with validation and passage data", async () => {
-  expect((await app.request("/api/font?url=invalid")).status).toBe(400);
-  expect((await app.request("/api/practice-text?variant=no")).status).toBe(400);
-  const response = await app.request("/api/practice-text?variant=2");
+  expect((await app.request("/journal/practice/api/health")).status).toBe(200);
+  expect((await app.request("/journal/practice/api/font?url=invalid")).status).toBe(400);
+  expect((await app.request("/journal/practice/api/practice-text?variant=no")).status).toBe(400);
+  const response = await app.request("/journal/practice/api/practice-text?variant=2");
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual({ variant: 2, text: PRACTICE_PASSAGES[2] });
 });

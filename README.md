@@ -11,7 +11,7 @@ bun install
 bun run dev
 ```
 
-Open the local URL printed by Vite. The client and Worker API run together on the same origin.
+Open `/journal/practice/` on the local origin printed by Vite. The client and Worker API run together on the same origin.
 
 ## Using the studio
 
@@ -40,7 +40,9 @@ bun run build   # Build workspaces and Cloudflare assets
 
 ## Cloudflare deployment
 
-The Cloudflare Vite plugin builds the SPA and Worker together. The Worker handles `/api/*`, while static assets and the SPA fallback are served by Cloudflare. Configuration lives in `apps/client/wrangler.jsonc`.
+The Cloudflare Vite plugin builds the SPA and Worker together. The Worker handles `/journal/practice/api/*`, while static assets and the SPA fallback are served by Cloudflare. Configuration lives in `apps/client/wrangler.jsonc`.
+
+For Git deployment, connect the repository to Workers Builds. Set the root directory to `/`, the build command to `bun run build`, and the deploy command to `cd apps/client && bunx wrangler deploy`. Use Bun 1.5.0 and Node.js 22.12 or newer. The `bransorem.com` Cloudflare zone must have a proxied DNS record for the apex. The configured Worker routes cover the practice path.
 
 Authenticate with Wrangler, then deploy
 
@@ -55,6 +57,6 @@ For CI, provide `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through your 
 
 ## API
 
-- `GET /api/health` returns the health status.
-- `GET /api/font?url=...` validates and normalizes a Google Fonts link.
-- `GET /api/practice-text?variant=0` returns a passage. Variants cycle through the curated collection.
+- `GET /journal/practice/api/health` returns the health status.
+- `GET /journal/practice/api/font?url=...` validates and normalizes a Google Fonts link.
+- `GET /journal/practice/api/practice-text?variant=0` returns a passage. Variants cycle through the curated collection.

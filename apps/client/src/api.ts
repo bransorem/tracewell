@@ -1,5 +1,5 @@
 export async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(path);
+  const response = await fetch(`${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`);
   const data: unknown = await response.json();
   if (!response.ok) {
     const message = typeof data === "object" && data !== null && "error" in data
