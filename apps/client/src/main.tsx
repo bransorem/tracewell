@@ -6,7 +6,7 @@ import {
 import { QueryClient, QueryClientProvider, useMutation, useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, CircleHelp, FileText,
-  Layers3, Link2, PenLine, Printer, RefreshCw, Settings2, Sparkles, Type,
+  Layers3, Link2, Moon, PenLine, Printer, RefreshCw, Settings2, Sparkles, Sun, Type,
 } from "lucide-react";
 import {
   DEFAULT_FONT, DEFAULT_PRACTICE_TEXT, PAPER_SIZES,
@@ -23,9 +23,9 @@ const queryClient = new QueryClient({
 function BrandMark() {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" className="brand-mark">
-      <rect width="40" height="40" rx="12" fill="#245647" />
-      <path d="M11 28.5c4.1-1.1 6.4-4 8.6-8.1l5.9-10.6 5 3-6.1 10.1c-2.3 3.9-5.9 6.6-10.3 7.5" fill="none" stroke="#d6efbd" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="m19.5 20.2 5.1 3M10.5 32h15" stroke="#d6efbd" strokeWidth="2.1" strokeLinecap="round" />
+      <rect width="40" height="40" rx="12" fill="#a94f2b" />
+      <path d="M11 28.5c4.1-1.1 6.4-4 8.6-8.1l5.9-10.6 5 3-6.1 10.1c-2.3 3.9-5.9 6.6-10.3 7.5" fill="none" stroke="#f8e7d3" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m19.5 20.2 5.1 3M10.5 32h15" stroke="#f8e7d3" strokeWidth="2.1" strokeLinecap="round" />
     </svg>
   );
 }
@@ -50,13 +50,13 @@ function Sidebar() {
         <div className="sidebar-art" aria-hidden="true">
           <svg viewBox="0 0 150 76">
             <g transform="translate(48 5) rotate(-12 26 32)">
-              <rect x="0" y="0" width="51" height="64" rx="4" fill="#b9d2ad" stroke="#789671" />
-              <path d="M9 18h32M9 27h32M9 36h32M9 45h32" stroke="#89a582" strokeWidth="1.4" />
+              <rect x="0" y="0" width="51" height="64" rx="4" fill="#d6b493" stroke="#a77c59" />
+              <path d="M9 18h32M9 27h32M9 36h32M9 45h32" stroke="#b88f6a" strokeWidth="1.4" />
             </g>
             <g transform="translate(63 12) rotate(11 26 30)">
-              <rect x="0" y="0" width="51" height="59" rx="4" fill="#f5f6df" stroke="#789671" />
-              <path d="M9 17h31M9 26h31M9 35h31M9 44h31" stroke="#a3b79b" strokeWidth="1.4" />
-              <path d="M10 15c4-9 6-8 5-1 4-7 5-4 5-2 3-5 5-4 7-2" fill="none" stroke="#52775c" strokeWidth="1.6" strokeLinecap="round" />
+              <rect x="0" y="0" width="51" height="59" rx="4" fill="#f4e4cf" stroke="#a77c59" />
+              <path d="M9 17h31M9 26h31M9 35h31M9 44h31" stroke="#cfb495" strokeWidth="1.4" />
+              <path d="M10 15c4-9 6-8 5-1 4-7 5-4 5-2 3-5 5-4 7-2" fill="none" stroke="#a95530" strokeWidth="1.6" strokeLinecap="round" />
             </g>
           </svg>
         </div>
@@ -78,6 +78,14 @@ const SettingsContext = createContext<{
 
 function Shell() {
   const [settings, setSettings] = useState(initialSettings);
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    localStorage.getItem("tracewell-theme") === "dark" ? "dark" : "light"
+  );
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("tracewell-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#1b1714" : "#f3ece4");
+  }, [theme]);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const guide = pathname.replace(/\/$/, "") === `${import.meta.env.BASE_URL}guide`;
   return (
@@ -86,7 +94,14 @@ function Shell() {
       <div className="main-column">
         <header className="topbar">
           <div className="breadcrumbs"><Layers3 size={17} /><span>Workspace</span><ChevronRight size={15} /><strong>{guide ? "Studio guide" : "Sheet builder"}</strong></div>
+          <div className="topbar-actions">
+          <button className="theme-button" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
           {!guide && <button className="print-button" onClick={() => { void document.fonts.ready.then(() => window.print()); }}><Printer size={17} /> Print sheet</button>}
+          </div>
         </header>
         <SettingsContext.Provider value={{ settings, setSettings }}>
           <main><Outlet /></main>
