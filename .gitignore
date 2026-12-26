@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output and tool caches
+dist/
+build/
+.turbo/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Tests and logs
+coverage/
+.nyc_output/
+*.log
+*.log.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.idea/
+*.swp
+*.swo
